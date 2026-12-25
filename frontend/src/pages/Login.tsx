@@ -15,6 +15,13 @@ function Login() {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
+  const demoEmail = "johndoe@supabank.demo";
+  const demoPassword = "42a06eb968ee";
+
+  const copyToClipboard = async (value: string) => {
+    await navigator.clipboard.writeText(value);
+  };
+
   if (isLoading) {
     return (
       <main className="flex min-h-screen items-center justify-center bg-gray-50 dark:bg-gray-950">
@@ -47,9 +54,9 @@ function Login() {
   };
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-gray-50 px-4 dark:bg-gray-950">
+    <main className="flex min-h-screen items-center justify-center bg-gray-50 px-4 py-8 dark:bg-gray-950">
       <div className="w-full max-w-md rounded-xl bg-white p-8 shadow-lg dark:bg-gray-900">
-        <div className="mb-8 text-center">
+        <div className="mb-6 text-center">
           <h1 className="text-3xl font-bold text-gray-900 dark:text-white">
             SupaBank
           </h1>
@@ -57,6 +64,63 @@ function Login() {
           <p className="mt-2 text-gray-500 dark:text-gray-400">
             Sign in to your employee account
           </p>
+        </div>
+
+        {/* Educational project notice */}
+        <div className="mb-6 rounded-lg border border-blue-200 bg-blue-50 p-4 dark:border-blue-900/50 dark:bg-blue-950/40">
+          <h2 className="mb-2 text-sm font-semibold text-blue-900 dark:text-blue-200">
+            Educational Demo Project
+          </h2>
+
+          <p className="mb-4 text-xs leading-relaxed text-blue-800 dark:text-blue-300">
+            SupaBank is a personal educational project developed to showcase
+            full-stack development skills. It is not a real banking service. All
+            accounts and transactions are fictional.
+          </p>
+
+          <div className="border-t border-blue-200 pt-3 dark:border-blue-900/50">
+            <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-blue-900 dark:text-blue-200">
+              Demo credentials
+            </p>
+
+            <div className="space-y-2 text-xs text-blue-900 dark:text-blue-200">
+              <div className="flex items-center justify-between gap-2">
+                <div className="min-w-0">
+                  <span className="block text-blue-700 dark:text-blue-400">
+                    Email
+                  </span>
+                  <span className="break-all font-medium">{demoEmail}</span>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => copyToClipboard(demoEmail)}
+                  className="shrink-0 rounded-md border border-blue-200 px-2 py-1 hover:bg-blue-100 dark:border-blue-800 dark:hover:bg-blue-900"
+                  aria-label="Copy demo email"
+                >
+                  Copy
+                </button>
+              </div>
+
+              <div className="flex items-center justify-between gap-2">
+                <div>
+                  <span className="block text-blue-700 dark:text-blue-400">
+                    Password
+                  </span>
+                  <span className="font-medium">{demoPassword}</span>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => copyToClipboard(demoPassword)}
+                  className="shrink-0 rounded-md border border-blue-200 px-2 py-1 hover:bg-blue-100 dark:border-blue-800 dark:hover:bg-blue-900"
+                  aria-label="Copy demo password"
+                >
+                  Copy
+                </button>
+              </div>
+            </div>
+          </div>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-5">
