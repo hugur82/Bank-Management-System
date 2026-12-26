@@ -48,9 +48,14 @@ public class SecurityConfig {
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration configuration = new CorsConfiguration();
 
-        configuration.setAllowedOrigins(
-                List.of("http://localhost:5173","http://192.168.1.101:5173","https://hakan82.online")
-        );
+       configuration.setAllowedOrigins(
+    List.of(
+        "http://localhost:5173",
+        "http://192.168.1.101:5173",
+        "https://hakan82.online",
+        "https://bank.hakan82.online"
+    )
+);
 
         configuration.setAllowedMethods(
                 List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS")
