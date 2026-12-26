@@ -49,23 +49,12 @@ services:
     restart: unless-stopped
 
     ports:
-      - "127.0.0.1:5173:80"
+      - "127.0.0.1:8081:80"
 
     depends_on:
       - backend
 
-  cloudflared:
-    image: cloudflare/cloudflared:latest
-    container_name: supabank-cloudflared
-    restart: unless-stopped
-
-    command: tunnel --no-autoupdate run
-
-    environment:
-      TUNNEL_TOKEN: ${CF_TUNNEL_TOKEN}
-
-    depends_on:
-      - frontend
+  
 
 volumes:
   mysql_data:

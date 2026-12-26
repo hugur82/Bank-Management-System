@@ -1,3 +1,4 @@
+
 import type { FormEvent } from "react";
 import { useState } from "react";
 import { Navigate, useLocation, useNavigate } from "react-router-dom";
@@ -120,6 +121,17 @@ function Login() {
                 </button>
               </div>
             </div>
+          </div>
+
+          {/* Demo credentials reset notice */}
+          <div className="mt-4 border-t border-blue-200 pt-3 dark:border-blue-900/50">
+            <p className="text-xs leading-relaxed text-blue-800 dark:text-blue-300">
+              <span className="font-semibold">Demo Account Notice:</span>{" "}
+              These credentials are automatically reset several times
+              throughout the day to ensure continuous availability and maintain
+              a consistent demonstration environment. If you experience login
+              issues, please use the credentials displayed above.
+            </p>
           </div>
         </div>
 
